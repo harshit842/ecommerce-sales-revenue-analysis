@@ -1,0 +1,24 @@
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Excel temporary lock files
+~$*.xlsx
+~$*.xls
+~$*.csv
+
+# Local environment secrets
+.env
+*.log
+
+# Large local Power BI cache / backup files
+*.pbix.bak
