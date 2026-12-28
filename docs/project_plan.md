@@ -1,0 +1,26 @@
+# 7-Day Execution Plan & Deliverables
+
+A structured roadmap designed to take this project from raw CSV to an interview-ready **Data Analytics portfolio repository**.
+
+---
+
+## Milestones
+
+| Day | Phase | Key Tasks | Deliverable(s) | Status |
+|---|---|---|---|---|
+| **Day 1** | Setup & Framing | Create repo structure, profile raw dataset, define KPIs & 12 business questions, write environment setup | `README.md`, `docs/data_dictionary.md`, `docs/project_plan.md`, `requirements.txt` | In Progress |
+| **Day 2** | Data Cleaning | Inspect duplicates, `Product ID` vs `Product Name`, date types, `Postal Code` strings; add `Shipping Days`, `Order Year/Month`, `Profit Margin %`, `Discount Band` | `notebooks/01_data_cleaning.ipynb`, `data/cleaned/superstore_cleaned.csv` | Pending |
+| **Day 3** | Core SQL KPIs | Load cleaned CSV into SQLite DB; answer Q1–Q4 (overall KPIs, monthly/yearly trends, shipping delay, category breakdown) | `sql/01_core_kpis.sql` | Pending |
+| **Day 4** | Advanced SQL | Write CTEs & window functions (`RANK`, `LAG`, running total, Pareto 80/20, repeat customers, loss-making products) for Q5–Q12 | `sql/02_advanced_analysis.sql` | Pending |
+| **Day 5** | Python EDA & Visuals | Deep dive on discount vs profit margin, regional heatmaps, top/bottom sub-categories; export clean charts | `notebooks/02_eda_visuals.ipynb`, `images/*.png` | Pending |
+| **Day 6** | Power BI Dashboard | Design 2-page interactive dashboard (Executive Overview + Profitability & Discounts) with slicers and clean KPI cards | `dashboard/superstore_dashboard.pbix`, dashboard screenshots in `images/` | Pending |
+| **Day 7** | Storytelling & Final Polish | Add final visuals, key quantitative insights, actionable business recommendations, and interview talking points | Updated `README.md` | Pending |
+
+---
+
+## Stakeholder Definition of Done
+
+- [ ] Every chart and SQL query links directly back to one of the 12 business questions.
+- [ ] All numbers match consistently across Python, SQL, and Power BI.
+- [ ] At least 3–5 concrete, quantified business recommendations (no vague statements).
+- [ ] Clean commit history showing genuine step-by-step progress across days.
