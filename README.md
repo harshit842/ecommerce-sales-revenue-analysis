@@ -1,8 +1,13 @@
 # E-Commerce Sales & Revenue Analysis
 
+![Status](https://img.shields.io/badge/Status-Day%201%20In%20Progress-brightgreen)
+![Python](https://img.shields.io/badge/Python-Pandas%20%7C%20Seaborn-3776AB?logo=python&logoColor=white)
+![SQL](https://img.shields.io/badge/SQL-SQLite%20%7C%20CTEs%20%7C%20Windows-4479A1?logo=sqlite&logoColor=white)
+![Power BI](https://img.shields.io/badge/BI-Power%20BI-F2C811?logo=powerbi&logoColor=black)
+
 End-to-end **Data Analytics** portfolio project analyzing retail sales, profitability, discount impact, shipping performance, and regional trends using the **Sample Superstore** dataset.
 
-> **Status:** Day 1 — Project Setup & Problem Framing
+> **Quick Links:** [Data Dictionary & KPI Definitions](docs/data_dictionary.md) · [7-Day Execution Plan](docs/project_plan.md) · [Python Dependencies](requirements.txt)
 
 ---
 
@@ -33,31 +38,12 @@ An online/retail superstore generates consistent sales across multiple regions, 
 - **Date Range:** `2014-01-03` to `2017-12-30` (4 years)
 - **Note:** Encoding is `latin1` when loading via Python `pandas.read_csv(..., encoding="latin1")`.
 
-### Data Dictionary
+### Key Schema Highlights
 
-| Column | Description |
-|---|---|
-| `Row ID` | Unique row number |
-| `Order ID` | Unique order identifier |
-| `Order Date` | Date when the order was placed |
-| `Ship Date` | Date when the order was shipped |
-| `Ship Mode` | Delivery class (`Standard Class`, `Second Class`, `First Class`, `Same Day`) |
-| `Customer ID` | Unique customer identifier |
-| `Customer Name` | Full name of the customer |
-| `Segment` | Customer segment (`Consumer`, `Corporate`, `Home Office`) |
-| `Country` | Country of the order (United States) |
-| `City` | City of the customer |
-| `State` | State of the customer |
-| `Postal Code` | Postal/ZIP code |
-| `Region` | Geographic region (`East`, `West`, `Central`, `South`) |
-| `Product ID` | Unique product identifier |
-| `Category` | Main product category (`Furniture`, `Office Supplies`, `Technology`) |
-| `Sub-Category` | Product sub-category (e.g., `Phones`, `Chairs`, `Tables`, `Binders`) |
-| `Product Name` | Name of the product |
-| `Sales` | Revenue generated from the line item (USD) |
-| `Quantity` | Number of units sold |
-| `Discount` | Discount rate applied (e.g., `0.2` = 20%) |
-| `Profit` | Net profit or loss generated (USD) |
+- **Primary grain:** One row per product line item within an order (`Row ID` unique across all 9,994 rows).
+- **Zero missing values** across all 21 columns in the raw file.
+- **Data quality flags for Day 2:** `Postal Code` contains leading zeros (store as `TEXT`), and `Product ID` (`1,862`) vs `Product Name` (`1,850`) needs verification.
+- See the full column schema, all 17 sub-categories, and KPI formulas in [docs/data_dictionary.md](docs/data_dictionary.md).
 
 ---
 
@@ -85,6 +71,14 @@ An online/retail superstore generates consistent sales across multiple regions, 
 
 ---
 
+## Quick Start
+
+```bash
+git clone https://github.com/harshit842/ecommerce-sales-revenue-analysis.git
+cd ecommerce-sales-revenue-analysis
+pip install -r requirements.txt
+```
+
 ## Project Structure
 
 ```text
@@ -92,10 +86,12 @@ ecommerce-sales-revenue-analysis/
 ├── data/
 │   ├── raw/          # Original Sample - Superstore.csv (do not modify)
 │   └── cleaned/      # Cleaned dataset ready for SQL & Power BI
+├── docs/             # Data dictionary, KPI formulas & 7-day execution plan
 ├── sql/              # SQL schema & business analysis queries
 ├── notebooks/        # Python EDA & data cleaning notebooks
 ├── dashboard/        # Power BI (.pbix) file
 ├── images/           # Exported dashboard screenshots & EDA charts
+├── requirements.txt
 ├── .gitignore
 └── README.md
 ```
