@@ -1,6 +1,6 @@
 # E-Commerce Sales & Revenue Analysis
 
-![Status](https://img.shields.io/badge/Status-Day%202%20Complete-brightgreen)
+![Status](https://img.shields.io/badge/Status-Day%203%20Complete-brightgreen)
 ![Data Validation](https://img.shields.io/badge/Data%20Validation-Passing%20(9%2C993%20rows)-brightgreen)
 ![Python](https://img.shields.io/badge/Python-Pandas%20%7C%20Seaborn-3776AB?logo=python&logoColor=white)
 ![SQL](https://img.shields.io/badge/SQL-SQLite%20%7C%20CTEs%20%7C%20Windows-4479A1?logo=sqlite&logoColor=white)
@@ -8,7 +8,7 @@
 
 End-to-end **Data Analytics** portfolio project analyzing retail sales, profitability, discount impact, shipping performance, and regional trends using the **Sample Superstore** dataset.
 
-> **Quick Links:** [Data Dictionary & KPI Definitions](docs/data_dictionary.md) · [Day 2 Cleaning Report](docs/data_cleaning_report.md) · [7-Day Execution Plan](docs/project_plan.md) · [Python Dependencies](requirements.txt)
+> **Quick Links:** [Data Dictionary & KPI Definitions](docs/data_dictionary.md) · [Day 2 Cleaning Report](docs/data_cleaning_report.md) · [Day 3 SQL KPI Results](docs/sql_core_kpis_results.md) · [7-Day Execution Plan](docs/project_plan.md) · [Python Dependencies](requirements.txt)
 
 ---
 
@@ -79,6 +79,8 @@ git clone https://github.com/harshit842/ecommerce-sales-revenue-analysis.git
 cd ecommerce-sales-revenue-analysis
 python scripts/clean_data.py
 python scripts/validate_cleaned_data.py
+python scripts/load_to_sqlite.py
+python scripts/run_sql_report.py
 pip install -r requirements.txt
 ```
 
@@ -106,7 +108,7 @@ ecommerce-sales-revenue-analysis/
 
 - [x] **Day 1:** Project setup, problem statement, data dictionary & 12 business questions
 - [x] **Day 2:** Data inspection & cleaning (`9,993 × 30` clean UTF-8 CSV, 1 dup removed, 438 ZIPs padded, 225 NBSP cells fixed, 9 derived columns) — see [docs/data_cleaning_report.md](docs/data_cleaning_report.md)
-- [ ] **Day 3:** Load cleaned data into SQL & answer core KPI queries
+- [x] **Day 3:** Load cleaned data into SQLite & answer core KPI queries Q1–Q4 (YoY growth, Q4 seasonality, shipping modes, category/sub-category loss audit) — see [docs/sql_core_kpis_results.md](docs/sql_core_kpis_results.md)
 - [ ] **Day 4:** Advanced SQL analysis (trends, `RANK`, `LAG`, CTEs, Pareto, repeat customers)
 - [ ] **Day 5:** Python/Excel deep dive (discount vs profit, loss-making products, charts)
 - [ ] **Day 6:** Build interactive Power BI dashboard + export screenshots
@@ -114,6 +116,11 @@ ecommerce-sales-revenue-analysis/
 
 ---
 
-## Key Insights & Recommendations
+## Key Insights & Recommendations *(Preview — Updated through Day 3)*
 
-*(To be updated on Day 7 after completing SQL, EDA, and Dashboard analysis.)*
+- **Q4 drives 38.2% of annual revenue** (`$878K` of `$2.30M`), peaking in **Nov (`$352K`)** and **Dec (`$325K`)**.
+- **Strong Profit Growth:** Sales dipped `-2.78%` in 2015, yet profit grew **`+24.34%`** as margin expanded from `10.24%` to `13.10%`; by 2017 sales reached `$733K` (`+20.36%` YoY).
+- **Furniture Margin Trap:** Furniture brings `32.3%` of sales (`$742K`) but only **`2.49%` profit margin** (`$18.5K` profit), dragged down by **Tables (`-$17,725`, `63.6%` loss rows)** and **Bookcases (`-$3,473`, `47.8%` loss rows)**.
+- **Top Profit Engine:** **Copiers** delivers **`$55,618` profit** (`37.2%` margin, **`0%` loss rows**) on just `234` units sold.
+
+*(Full quantified recommendations will be finalized on Day 7 after Day 4 advanced SQL, Day 5 EDA visuals, and Day 6 Power BI dashboard.)*
