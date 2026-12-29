@@ -1,13 +1,13 @@
 # E-Commerce Sales & Revenue Analysis
 
-![Status](https://img.shields.io/badge/Status-Day%201%20In%20Progress-brightgreen)
+![Status](https://img.shields.io/badge/Status-Day%202%20Complete-brightgreen)
 ![Python](https://img.shields.io/badge/Python-Pandas%20%7C%20Seaborn-3776AB?logo=python&logoColor=white)
 ![SQL](https://img.shields.io/badge/SQL-SQLite%20%7C%20CTEs%20%7C%20Windows-4479A1?logo=sqlite&logoColor=white)
 ![Power BI](https://img.shields.io/badge/BI-Power%20BI-F2C811?logo=powerbi&logoColor=black)
 
 End-to-end **Data Analytics** portfolio project analyzing retail sales, profitability, discount impact, shipping performance, and regional trends using the **Sample Superstore** dataset.
 
-> **Quick Links:** [Data Dictionary & KPI Definitions](docs/data_dictionary.md) · [7-Day Execution Plan](docs/project_plan.md) · [Python Dependencies](requirements.txt)
+> **Quick Links:** [Data Dictionary & KPI Definitions](docs/data_dictionary.md) · [Day 2 Cleaning Report](docs/data_cleaning_report.md) · [7-Day Execution Plan](docs/project_plan.md) · [Python Dependencies](requirements.txt)
 
 ---
 
@@ -86,7 +86,8 @@ ecommerce-sales-revenue-analysis/
 ├── data/
 │   ├── raw/          # Original Sample - Superstore.csv (do not modify)
 │   └── cleaned/      # Cleaned dataset ready for SQL & Power BI
-├── docs/             # Data dictionary, KPI formulas & 7-day execution plan
+├── docs/             # Data dictionary, cleaning report & 7-day execution plan
+├── scripts/          # Reproducible data cleaning script (stdlib Python)
 ├── sql/              # SQL schema & business analysis queries
 ├── notebooks/        # Python EDA & data cleaning notebooks
 ├── dashboard/        # Power BI (.pbix) file
@@ -101,7 +102,7 @@ ecommerce-sales-revenue-analysis/
 ## 7-Day Roadmap
 
 - [x] **Day 1:** Project setup, problem statement, data dictionary & 12 business questions
-- [ ] **Day 2:** Data inspection & cleaning (types, dates, nulls, duplicates, derived columns)
+- [x] **Day 2:** Data inspection & cleaning (`9,993 × 30` clean UTF-8 CSV, 1 dup removed, 438 ZIPs padded, 225 NBSP cells fixed, 9 derived columns) — see [docs/data_cleaning_report.md](docs/data_cleaning_report.md)
 - [ ] **Day 3:** Load cleaned data into SQL & answer core KPI queries
 - [ ] **Day 4:** Advanced SQL analysis (trends, `RANK`, `LAG`, CTEs, Pareto, repeat customers)
 - [ ] **Day 5:** Python/Excel deep dive (discount vs profit, loss-making products, charts)
