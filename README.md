@@ -1,6 +1,7 @@
 # E-Commerce Sales & Revenue Analysis
 
 ![Status](https://img.shields.io/badge/Status-Day%202%20Complete-brightgreen)
+![Data Validation](https://img.shields.io/badge/Data%20Validation-Passing%20(9%2C993%20rows)-brightgreen)
 ![Python](https://img.shields.io/badge/Python-Pandas%20%7C%20Seaborn-3776AB?logo=python&logoColor=white)
 ![SQL](https://img.shields.io/badge/SQL-SQLite%20%7C%20CTEs%20%7C%20Windows-4479A1?logo=sqlite&logoColor=white)
 ![Power BI](https://img.shields.io/badge/BI-Power%20BI-F2C811?logo=powerbi&logoColor=black)
@@ -76,6 +77,8 @@ An online/retail superstore generates consistent sales across multiple regions, 
 ```bash
 git clone https://github.com/harshit842/ecommerce-sales-revenue-analysis.git
 cd ecommerce-sales-revenue-analysis
+python scripts/clean_data.py
+python scripts/validate_cleaned_data.py
 pip install -r requirements.txt
 ```
 

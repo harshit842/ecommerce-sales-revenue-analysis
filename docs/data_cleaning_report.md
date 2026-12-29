@@ -59,3 +59,19 @@ Cleaning pipeline executed via [scripts/clean_data.py](../scripts/clean_data.py)
 - **Overall Profit Margin:** `12.47%`
 - **Loss-Making Line Items:** `1,870` (`18.71%` of all rows)
 - **Average Shipping Delay:** `3.96 days`
+
+---
+
+## 5. Automated Quality Validation
+
+Run `python scripts/validate_cleaned_data.py` to verify:
+- Exact shape (`9,993 × 30`)
+- Zero nulls, zero leading/trailing whitespace, zero NBSP characters
+- Zero duplicate business rows
+- Valid 5-digit `Postal Code`, ISO `YYYY-MM-DD` dates, `Shipping Days` in `[0, 30]`, `Discount` in `[0, 1]`, positive `Sales` & `Quantity`
+- Financial reconciliation against raw CSV (excluding removed duplicate `Row ID 3407`): **`diff = $0.0000`** on both Sales and Profit
+
+### Local Verification Result
+- **Sales reconciled:** `$2,296,919.49` (`diff: $0.0000`)
+- **Profit reconciled:** `$286,409.08` (`diff: $0.0000`)
+- **All checks:** PASSED
