@@ -22,3 +22,6 @@ venv/
 
 # Large local Power BI cache / backup files
 *.pbix.bak
+
+# Local generated SQLite database (rebuild via scripts/load_to_sqlite.py)
+data/*.db
