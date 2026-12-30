@@ -1,6 +1,6 @@
 # E-Commerce Sales & Revenue Analysis
 
-![Status](https://img.shields.io/badge/Status-Day%203%20Complete-brightgreen)
+![Status](https://img.shields.io/badge/Status-Day%204%20Complete-brightgreen)
 ![Data Validation](https://img.shields.io/badge/Data%20Validation-Passing%20(9%2C993%20rows)-brightgreen)
 ![Python](https://img.shields.io/badge/Python-Pandas%20%7C%20Seaborn-3776AB?logo=python&logoColor=white)
 ![SQL](https://img.shields.io/badge/SQL-SQLite%20%7C%20CTEs%20%7C%20Windows-4479A1?logo=sqlite&logoColor=white)
@@ -8,7 +8,7 @@
 
 End-to-end **Data Analytics** portfolio project analyzing retail sales, profitability, discount impact, shipping performance, and regional trends using the **Sample Superstore** dataset.
 
-> **Quick Links:** [Data Dictionary & KPI Definitions](docs/data_dictionary.md) · [Day 2 Cleaning Report](docs/data_cleaning_report.md) · [Day 3 SQL KPI Results](docs/sql_core_kpis_results.md) · [7-Day Execution Plan](docs/project_plan.md) · [Python Dependencies](requirements.txt)
+> **Quick Links:** [Data Dictionary](docs/data_dictionary.md) · [Cleaning Report](docs/data_cleaning_report.md) · [Core SQL (Q1–Q4)](docs/sql_core_kpis_results.md) · [Advanced SQL (Q5–Q12)](docs/sql_advanced_results.md) · [SQL Interview Cheat-Sheet](docs/sql_interview_cheatsheet.md) · [7-Day Plan](docs/project_plan.md)
 
 ---
 
@@ -109,18 +109,19 @@ ecommerce-sales-revenue-analysis/
 - [x] **Day 1:** Project setup, problem statement, data dictionary & 12 business questions
 - [x] **Day 2:** Data inspection & cleaning (`9,993 × 30` clean UTF-8 CSV, 1 dup removed, 438 ZIPs padded, 225 NBSP cells fixed, 9 derived columns) — see [docs/data_cleaning_report.md](docs/data_cleaning_report.md)
 - [x] **Day 3:** Load cleaned data into SQLite & answer core KPI queries Q1–Q4 (YoY growth, Q4 seasonality, shipping modes, category/sub-category loss audit) — see [docs/sql_core_kpis_results.md](docs/sql_core_kpis_results.md)
-- [ ] **Day 4:** Advanced SQL analysis (trends, `RANK`, `LAG`, CTEs, Pareto, repeat customers)
+- [x] **Day 4:** Advanced SQL analysis Q5–Q12 (discount cliff, loss-making products, regional/state breakdown, repeat buyers, Pareto quintiles, discount-cap targets) — see [docs/sql_advanced_results.md](docs/sql_advanced_results.md) & [docs/sql_interview_cheatsheet.md](docs/sql_interview_cheatsheet.md)
 - [ ] **Day 5:** Python/Excel deep dive (discount vs profit, loss-making products, charts)
 - [ ] **Day 6:** Build interactive Power BI dashboard + export screenshots
 - [ ] **Day 7:** Finalize README with visuals, key insights & business recommendations
 
 ---
 
-## Key Insights & Recommendations *(Preview — Updated through Day 3)*
+## Key Insights & Recommendations *(Updated through Day 4)*
 
-- **Q4 drives 38.2% of annual revenue** (`$878K` of `$2.30M`), peaking in **Nov (`$352K`)** and **Dec (`$325K`)**.
-- **Strong Profit Growth:** Sales dipped `-2.78%` in 2015, yet profit grew **`+24.34%`** as margin expanded from `10.24%` to `13.10%`; by 2017 sales reached `$733K` (`+20.36%` YoY).
-- **Furniture Margin Trap:** Furniture brings `32.3%` of sales (`$742K`) but only **`2.49%` profit margin** (`$18.5K` profit), dragged down by **Tables (`-$17,725`, `63.6%` loss rows)** and **Bookcases (`-$3,473`, `47.8%` loss rows)**.
-- **Top Profit Engine:** **Copiers** delivers **`$55,618` profit** (`37.2%` margin, **`0%` loss rows**) on just `234` units sold.
+- **The Discount Cliff (Biggest Finding):** Orders with `0%` discount earn **`+$321K` profit (`29.5%` margin, `0%` loss)**. Discounts **`>20%`** destroy **`-$135K`** in profit — and **`>40%` discounts lose money `100%` of the time** (`-77.4%` margin).
+- **Geography Mirrors Discounting:** **Texas (`-$25.7K`), Ohio (`-$17.0K`), Pennsylvania (`-$15.6K`), and Illinois (`-$12.6K`)** all average `32–39%` discounts, whereas top performers **California (`+$76.4K`)** and **New York (`+$74.0K`)** average only `5–7%`.
+- **Furniture Margin Trap:** Furniture brings `32.3%` of sales (`$742K`) but only **`2.49%` profit margin** (`$18.5K` profit). **`East × Tables`** alone loses **`-$11,025`** (`97.5%` loss rows).
+- **Top Engine & VIP Pareto:** **Copiers** earns **`$55,618` profit** (`37.2%` margin, `0%` loss); the **top 20% of customers (`159` VIPs)** generate **`48.1%` of revenue** and **`59.5%` of total profit**.
+- **Q4 Seasonality:** **Q4 drives `38.2%` of annual revenue** (`$878K` of `$2.30M`), peaking in **Nov (`$352K`)** and **Dec (`$325K`)**.
 
-*(Full quantified recommendations will be finalized on Day 7 after Day 4 advanced SQL, Day 5 EDA visuals, and Day 6 Power BI dashboard.)*
+*(Full dashboard visuals and prioritized executive recommendations will be finalized across Days 5–7.)*
