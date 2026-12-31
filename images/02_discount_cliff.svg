@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 450" width="920" height="450" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <rect x="0" y="0" width="920" height="450" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="36" y="42" font-size="20" font-weight="700" fill="#0f172a">The Discount Cliff: Total Profit by Discount Band</text>
+  <text x="36" y="64" font-size="13" fill="#64748b">Profit collapses past 20% discount — every single order above 40% discount loses money (100% loss rate)</text>
+  <line x1="86" y1="341.5" x2="880" y2="341.5" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="74" y="345.5" text-anchor="end" font-size="11.5" fill="#64748b">-$100K</text>
+  <line x1="86" y1="291.6" x2="880" y2="291.6" stroke="#64748b" stroke-width="1.5"/>
+  <text x="74" y="295.6" text-anchor="end" font-size="11.5" fill="#64748b">$0</text>
+  <line x1="86" y1="241.7" x2="880" y2="241.7" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="74" y="245.7" text-anchor="end" font-size="11.5" fill="#64748b">+$100K</text>
+  <line x1="86" y1="191.8" x2="880" y2="191.8" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="74" y="195.8" text-anchor="end" font-size="11.5" fill="#64748b">+$200K</text>
+  <line x1="86" y1="141.9" x2="880" y2="141.9" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="74" y="145.9" text-anchor="end" font-size="11.5" fill="#64748b">+$300K</text>
+  <rect x="120.9" y="131.4" width="88.9" height="160.2" rx="6" fill="#10b981"/>
+  <text x="165.4" y="109.4" text-anchor="middle" font-size="13" font-weight="700" fill="#047857">+$321.0K</text>
+  <text x="165.4" y="124.4" text-anchor="middle" font-size="10.5" fill="#64748b">+29.5% margin | 0% loss</text>
+  <text x="165.4" y="388" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">0% (No Discount)</text>
+  <text x="165.4" y="404" text-anchor="middle" font-size="10.5" fill="#64748b">n = 4,798 rows</text>
+  <rect x="279.7" y="287.1" width="88.9" height="4.5" rx="6" fill="#10b981"/>
+  <text x="324.2" y="265.1" text-anchor="middle" font-size="13" font-weight="700" fill="#047857">+$9.0K</text>
+  <text x="324.2" y="280.1" text-anchor="middle" font-size="10.5" fill="#64748b">+16.6% margin | 4% loss</text>
+  <text x="324.2" y="388" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">1-10%</text>
+  <text x="324.2" y="404" text-anchor="middle" font-size="10.5" fill="#64748b">n = 94 rows</text>
+  <rect x="438.5" y="245.8" width="88.9" height="45.8" rx="6" fill="#10b981"/>
+  <text x="483.0" y="223.8" text-anchor="middle" font-size="13" font-weight="700" fill="#047857">+$91.8K</text>
+  <text x="483.0" y="238.8" text-anchor="middle" font-size="10.5" fill="#64748b">+11.6% margin | 14% loss</text>
+  <text x="483.0" y="388" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">11-20%</text>
+  <text x="483.0" y="404" text-anchor="middle" font-size="10.5" fill="#64748b">n = 3,709 rows</text>
+  <rect x="597.3" y="291.6" width="88.9" height="17.9" rx="6" fill="#ef4444"/>
+  <text x="641.8" y="327.5" text-anchor="middle" font-size="13" font-weight="700" fill="#b91c1c">-$35.8K</text>
+  <text x="641.8" y="342.5" text-anchor="middle" font-size="10.5" fill="#64748b">-15.3% margin | 90% loss</text>
+  <text x="641.8" y="388" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">21-40%</text>
+  <text x="641.8" y="404" text-anchor="middle" font-size="10.5" fill="#64748b">n = 459 rows</text>
+  <rect x="756.1" y="291.6" width="88.9" height="49.7" rx="6" fill="#ef4444"/>
+  <text x="800.6" y="359.3" text-anchor="middle" font-size="13" font-weight="700" fill="#b91c1c">-$99.6K</text>
+  <text x="800.6" y="374.3" text-anchor="middle" font-size="10.5" fill="#64748b">-77.4% margin | 100% loss</text>
+  <text x="800.6" y="388" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">&gt;40%</text>
+  <text x="800.6" y="404" text-anchor="middle" font-size="10.5" fill="#64748b">n = 933 rows</text>
+  <text x="36" y="434" font-size="11" fill="#94a3b8">Source: Sample Superstore (9,993 cleaned rows, 2014–2017) | SQLite + Python</text>
+</svg>
