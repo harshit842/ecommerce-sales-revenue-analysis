@@ -1,6 +1,6 @@
 # E-Commerce Sales & Revenue Analysis
 
-![Status](https://img.shields.io/badge/Status-Day%204%20Complete-brightgreen)
+![Status](https://img.shields.io/badge/Status-Day%205%20Complete-brightgreen)
 ![Data Validation](https://img.shields.io/badge/Data%20Validation-Passing%20(9%2C993%20rows)-brightgreen)
 ![Python](https://img.shields.io/badge/Python-Pandas%20%7C%20Seaborn-3776AB?logo=python&logoColor=white)
 ![SQL](https://img.shields.io/badge/SQL-SQLite%20%7C%20CTEs%20%7C%20Windows-4479A1?logo=sqlite&logoColor=white)
@@ -8,7 +8,7 @@
 
 End-to-end **Data Analytics** portfolio project analyzing retail sales, profitability, discount impact, shipping performance, and regional trends using the **Sample Superstore** dataset.
 
-> **Quick Links:** [Data Dictionary](docs/data_dictionary.md) · [Cleaning Report](docs/data_cleaning_report.md) · [Core SQL (Q1–Q4)](docs/sql_core_kpis_results.md) · [Advanced SQL (Q5–Q12)](docs/sql_advanced_results.md) · [SQL Interview Cheat-Sheet](docs/sql_interview_cheatsheet.md) · [7-Day Plan](docs/project_plan.md)
+> **Quick Links:** [Data Dictionary](docs/data_dictionary.md) · [Cleaning Report](docs/data_cleaning_report.md) · [Core SQL](docs/sql_core_kpis_results.md) · [Advanced SQL](docs/sql_advanced_results.md) · [Visual Gallery (5 Charts)](docs/eda_visual_insights.md) · [SQL Cheat-Sheet](docs/sql_interview_cheatsheet.md)
 
 ---
 
@@ -81,6 +81,7 @@ python scripts/clean_data.py
 python scripts/validate_cleaned_data.py
 python scripts/load_to_sqlite.py
 python scripts/run_sql_report.py
+python scripts/generate_eda_charts.py
 pip install -r requirements.txt
 ```
 
@@ -110,13 +111,21 @@ ecommerce-sales-revenue-analysis/
 - [x] **Day 2:** Data inspection & cleaning (`9,993 × 30` clean UTF-8 CSV, 1 dup removed, 438 ZIPs padded, 225 NBSP cells fixed, 9 derived columns) — see [docs/data_cleaning_report.md](docs/data_cleaning_report.md)
 - [x] **Day 3:** Load cleaned data into SQLite & answer core KPI queries Q1–Q4 (YoY growth, Q4 seasonality, shipping modes, category/sub-category loss audit) — see [docs/sql_core_kpis_results.md](docs/sql_core_kpis_results.md)
 - [x] **Day 4:** Advanced SQL analysis Q5–Q12 (discount cliff, loss-making products, regional/state breakdown, repeat buyers, Pareto quintiles, discount-cap targets) — see [docs/sql_advanced_results.md](docs/sql_advanced_results.md) & [docs/sql_interview_cheatsheet.md](docs/sql_interview_cheatsheet.md)
-- [ ] **Day 5:** Python/Excel deep dive (discount vs profit, loss-making products, charts)
+- [x] **Day 5:** Python EDA & 5 publication-grade SVG charts (monthly trend, discount cliff, sub-category ranking, region heatmap, top/bottom states) — see [docs/eda_visual_insights.md](docs/eda_visual_insights.md)
 - [ ] **Day 6:** Build interactive Power BI dashboard + export screenshots
 - [ ] **Day 7:** Finalize README with visuals, key insights & business recommendations
 
 ---
 
-## Key Insights & Recommendations *(Updated through Day 4)*
+## Key Visuals
+
+![The Discount Cliff: Total Profit by Discount Band](images/02_discount_cliff.svg)
+
+![Profitability by Sub-Category](images/03_subcategory_profitability.svg)
+
+> View all 5 charts (including the 48-month trend, Region × Sub-Category heatmap, and Top/Bottom States) in [docs/eda_visual_insights.md](docs/eda_visual_insights.md).
+
+## Key Insights & Recommendations *(Updated through Day 5)*
 
 - **The Discount Cliff (Biggest Finding):** Orders with `0%` discount earn **`+$321K` profit (`29.5%` margin, `0%` loss)**. Discounts **`>20%`** destroy **`-$135K`** in profit — and **`>40%` discounts lose money `100%` of the time** (`-77.4%` margin).
 - **Geography Mirrors Discounting:** **Texas (`-$25.7K`), Ohio (`-$17.0K`), Pennsylvania (`-$15.6K`), and Illinois (`-$12.6K`)** all average `32–39%` discounts, whereas top performers **California (`+$76.4K`)** and **New York (`+$74.0K`)** average only `5–7%`.
