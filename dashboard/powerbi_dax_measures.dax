@@ -1,0 +1,100 @@
+// ============================================================================
+// Power BI DAX Measures Library — E-Commerce Sales & Revenue Analysis
+// Table: 'superstore_cleaned' (imported from data/cleaned/superstore_cleaned.csv)
+// ============================================================================
+
+// --- 1. Calendar / Date Table (Create via Modeling -> New Table) ---
+DimDate =
+VAR MinDate = MIN(superstore_cleaned[Order Date])
+VAR MaxDate = MAX(superstore_cleaned[Order Date])
+RETURN
+ADDCOLUMNS(
+    CALENDAR(MinDate, MaxDate),
+    "Year", YEAR([Date]),
+    "Quarter", "Q" & QUARTER([Date]),
+    "Month Number", MONTH([Date]),
+    "Month Name", FORMAT([Date], "MMM"),
+    "Year-Month", FORMAT([Date], "YYYY-MM")
+)
+
+// --- 2. Core Executive KPIs ---
+Total Sales =
+SUM(superstore_cleaned[Sales])
+
+Total Profit =
+SUM(superstore_cleaned[Profit])
+
+Profit Margin % =
+DIVIDE([Total Profit], [Total Sales], 0)
+
+Total Orders =
+DISTINCTCOUNT(superstore_cleaned[Order ID])
+
+Total Customers =
+DISTINCTCOUNT(superstore_cleaned[Customer ID])
+
+Total Units Sold =
+SUM(superstore_cleaned[Quantity])
+
+Average Order Value =
+DIVIDE([Total Sales], [Total Orders], 0)
+
+Profit per Order =
+DIVIDE([Total Profit], [Total Orders], 0)
+
+Avg Shipping Days =
+AVERAGE(superstore_cleaned[Shipping Days])
+
+// --- 3. Time Intelligence (YoY Growth) ---
+Sales PY =
+CALCULATE([Total Sales], SAMEPERIODLASTYEAR(DimDate[Date]))
+
+YoY Sales Growth % =
+DIVIDE([Total Sales] - [Sales PY], [Sales PY], 0)
+
+Profit PY =
+CALCULATE([Total Profit], SAMEPERIODLASTYEAR(DimDate[Date]))
+
+YoY Profit Growth % =
+DIVIDE([Total Profit] - [Profit PY], [Profit PY], 0)
+
+// --- 4. Loss & Discount Diagnostics ---
+Loss Line Items =
+CALCULATE(
+    COUNTROWS(superstore_cleaned),
+    superstore_cleaned[Profit] < 0
+)
+
+Loss Line Item % =
+DIVIDE([Loss Line Items], COUNTROWS(superstore_cleaned), 0)
+
+Profit at Zero Discount =
+CALCULATE(
+    [Total Profit],
+    superstore_cleaned[Discount] = 0
+)
+
+Loss at High Discount (>20%) =
+CALCULATE(
+    [Total Profit],
+    superstore_cleaned[Discount] > 0.20
+)
+
+Avg Discount % =
+AVERAGE(superstore_cleaned[Discount])
+
+// --- 5. Customer Loyalty ---
+Repeat Customers =
+COUNTROWS(
+    FILTER(
+        VALUES(superstore_cleaned[Customer ID]),
+        CALCULATE(DISTINCTCOUNT(superstore_cleaned[Order ID])) >= 2
+    )
+)
+
+Repeat Customer Rate % =
+DIVIDE([Repeat Customers], [Total Customers], 0)
+
+// --- 6. Conditional Formatting Helper ---
+Profit Color Flag =
+IF([Total Profit] >= 0, "#10B981", "#EF4444")
