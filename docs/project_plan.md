@@ -13,7 +13,7 @@ A structured roadmap designed to take this project from raw CSV to an interview-
 | **Day 3** | Core SQL KPIs | Load cleaned CSV into SQLite DB; answer Q1–Q4 (overall KPIs, monthly/yearly trends, shipping delay, category breakdown) | `sql/00_schema.sql`, `scripts/load_to_sqlite.py`, `sql/01_core_kpis.sql`, `scripts/run_sql_report.py`, `docs/sql_core_kpis_results.md` | Done |
 | **Day 4** | Advanced SQL | Write CTEs & window functions (`RANK`, `DENSE_RANK`, `NTILE`, running total, Pareto, repeat customers, loss targets) for Q5–Q12 | `sql/02_advanced_analysis.sql`, `scripts/run_sql_report.py`, `docs/sql_advanced_results.md`, `docs/sql_interview_cheatsheet.md` | Done |
 | **Day 5** | Python EDA & Visuals | Deep dive on discount vs profit margin, regional heatmaps, top/bottom sub-categories; export clean charts | `scripts/generate_eda_charts.py`, `notebooks/02_eda_visuals.ipynb`, `images/*.svg`, `docs/eda_visual_insights.md` | Done |
-| **Day 6** | Power BI Dashboard | Design 2-page interactive dashboard (Executive Overview + Profitability & Discounts) with slicers and clean KPI cards | `dashboard/superstore_dashboard.pbix`, dashboard screenshots in `images/` | Pending |
+| **Day 6** | Dashboard & DAX | Build 2-page interactive dashboard (Executive Overview + Profitability & Discounts) + Power BI DAX library & build blueprint | `scripts/build_dashboard.py`, `dashboard/superstore_interactive_dashboard.html`, `dashboard/powerbi_dax_measures.dax`, `dashboard/powerbi_build_guide.md` | Done |
 | **Day 7** | Storytelling & Final Polish | Add final visuals, key quantitative insights, actionable business recommendations, and interview talking points | Updated `README.md` | Pending |
 
 ---
