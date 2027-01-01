@@ -1,6 +1,6 @@
 # E-Commerce Sales & Revenue Analysis
 
-![Status](https://img.shields.io/badge/Status-Day%205%20Complete-brightgreen)
+![Status](https://img.shields.io/badge/Status-Day%206%20Complete-brightgreen)
 ![Data Validation](https://img.shields.io/badge/Data%20Validation-Passing%20(9%2C993%20rows)-brightgreen)
 ![Python](https://img.shields.io/badge/Python-Pandas%20%7C%20Seaborn-3776AB?logo=python&logoColor=white)
 ![SQL](https://img.shields.io/badge/SQL-SQLite%20%7C%20CTEs%20%7C%20Windows-4479A1?logo=sqlite&logoColor=white)
@@ -8,7 +8,7 @@
 
 End-to-end **Data Analytics** portfolio project analyzing retail sales, profitability, discount impact, shipping performance, and regional trends using the **Sample Superstore** dataset.
 
-> **Quick Links:** [Data Dictionary](docs/data_dictionary.md) · [Cleaning Report](docs/data_cleaning_report.md) · [Core SQL](docs/sql_core_kpis_results.md) · [Advanced SQL](docs/sql_advanced_results.md) · [Visual Gallery (5 Charts)](docs/eda_visual_insights.md) · [SQL Cheat-Sheet](docs/sql_interview_cheatsheet.md)
+> **Quick Links:** [Interactive Dashboard](dashboard/superstore_interactive_dashboard.html) · [Power BI DAX](dashboard/powerbi_dax_measures.dax) · [Visual Gallery](docs/eda_visual_insights.md) · [Core SQL](docs/sql_core_kpis_results.md) · [Advanced SQL](docs/sql_advanced_results.md) · [SQL Cheat-Sheet](docs/sql_interview_cheatsheet.md)
 
 ---
 
@@ -82,6 +82,7 @@ python scripts/validate_cleaned_data.py
 python scripts/load_to_sqlite.py
 python scripts/run_sql_report.py
 python scripts/generate_eda_charts.py
+python scripts/build_dashboard.py
 pip install -r requirements.txt
 ```
 
@@ -112,7 +113,7 @@ ecommerce-sales-revenue-analysis/
 - [x] **Day 3:** Load cleaned data into SQLite & answer core KPI queries Q1–Q4 (YoY growth, Q4 seasonality, shipping modes, category/sub-category loss audit) — see [docs/sql_core_kpis_results.md](docs/sql_core_kpis_results.md)
 - [x] **Day 4:** Advanced SQL analysis Q5–Q12 (discount cliff, loss-making products, regional/state breakdown, repeat buyers, Pareto quintiles, discount-cap targets) — see [docs/sql_advanced_results.md](docs/sql_advanced_results.md) & [docs/sql_interview_cheatsheet.md](docs/sql_interview_cheatsheet.md)
 - [x] **Day 5:** Python EDA & 5 publication-grade SVG charts (monthly trend, discount cliff, sub-category ranking, region heatmap, top/bottom states) — see [docs/eda_visual_insights.md](docs/eda_visual_insights.md)
-- [ ] **Day 6:** Build interactive Power BI dashboard + export screenshots
+- [x] **Day 6:** 2-page interactive HTML dashboard (live slicers, KPIs, trend, discount cliff, states, loss products) + Power BI DAX measures & build guide — see [dashboard/superstore_interactive_dashboard.html](dashboard/superstore_interactive_dashboard.html) & [dashboard/powerbi_build_guide.md](dashboard/powerbi_build_guide.md)
 - [ ] **Day 7:** Finalize README with visuals, key insights & business recommendations
 
 ---
